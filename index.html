@@ -268,8 +268,20 @@ section > .mono path { vector-effect:non-scaling-stroke; }
     <div class="maj-cadre" id="updates"><div class="attention info maj">
       <span class="mono">Updates</span>
       <h3>Get notified of new versions</h3>
-      <p>Send us an email to receive a message when a new version of SHOWROOM is released. It is used for that purpose only, and you can ask to be removed at any time.</p>
-      <p><a href="mailto:q_showroom@proton.me?subject=Notify%20me%20of%20new%20SHOWROOM%20versions" style="display:inline-block;background:#fff;color:#000;text-decoration:none;padding:14px 22px;font-family:DroidMono,Consolas,monospace;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase">Notify me by email</a></p>
+      <p>Email us at the address below to receive a message when a new version of SHOWROOM is released. It is used for that purpose only, and you can ask to be removed at any time.</p>
+      <div style="margin-top:18px">
+        <p style="margin:0 0 12px;font-family:DroidMono,Consolas,monospace;user-select:all;-webkit-user-select:all">q_showroom@proton.me</p>
+        <button type="button" id="copymail" style="cursor:pointer;border:0;background:#fff;color:#000;padding:14px 22px;font-family:DroidMono,Consolas,monospace;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase">Copy email address</button>
+        <p style="margin:12px 0 0;font-size:.9rem"><a href="mailto:q_showroom@proton.me?subject=Notify%20me%20of%20new%20SHOWROOM%20versions">Open in mail app</a></p>
+        <script>
+        document.getElementById('copymail').addEventListener('click',function(){
+          var b=this,a='q_showroom@proton.me';
+          function fin(ok){b.textContent=ok?'Address copied':'Press and hold the address to copy';setTimeout(function(){b.textContent='Copy email address'},2500)}
+          function vieux(){var t=document.createElement('textarea');t.value=a;t.readOnly=true;t.style.position='fixed';t.style.opacity=0;document.body.appendChild(t);t.select();t.setSelectionRange(0,99);var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();fin(ok)}
+          if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(a).then(function(){fin(true)},vieux);else vieux();
+        });
+        </script>
+      </div>
     </div></div>
   </div>
 </header>
