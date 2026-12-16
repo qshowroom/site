@@ -268,17 +268,20 @@ section > .mono path { vector-effect:non-scaling-stroke; }
     <div class="maj-cadre" id="updates"><div class="attention info maj">
       <span class="mono">Updates</span>
       <h3>Get notified of new versions</h3>
-      <p>Email us at the address below to receive a message when a new version of SHOWROOM is released. It is used for that purpose only, and you can ask to be removed at any time.</p>
+      <p>Sign up with your email address to receive a message when a new version of SHOWROOM is released. It is used for that purpose only, and you can ask to be removed at any time.</p>
       <div style="margin-top:18px">
-        <p style="margin:0 0 12px;font-family:DroidMono,Consolas,monospace;user-select:all;-webkit-user-select:all">q_showroom@proton.me</p>
-        <button type="button" id="copymail" style="cursor:pointer;border:0;background:#fff;color:#000;padding:14px 22px;font-family:DroidMono,Consolas,monospace;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase">Copy email address</button>
-        <p style="margin:12px 0 0;font-size:.9rem"><a href="mailto:q_showroom@proton.me?subject=Notify%20me%20of%20new%20SHOWROOM%20versions">Open in mail app</a></p>
+        <a id="notify" href="https://tally.so/r/4ak2YB" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#fff;color:#000;text-decoration:none;padding:15px 30px;font-family:DroidMono,Consolas,monospace;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase">Notify me</a>
         <script>
-        document.getElementById('copymail').addEventListener('click',function(){
-          var b=this,a='q_showroom@proton.me';
-          function fin(ok){b.textContent=ok?'Address copied':'Press and hold the address to copy';setTimeout(function(){b.textContent='Copy email address'},2500)}
-          function vieux(){var t=document.createElement('textarea');t.value=a;t.readOnly=true;t.style.position='fixed';t.style.opacity=0;document.body.appendChild(t);t.select();t.setSelectionRange(0,99);var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();fin(ok)}
-          if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(a).then(function(){fin(true)},vieux);else vieux();
+        document.getElementById('notify').addEventListener('click',function(e){
+          if(!window.HTMLDialogElement)return;
+          e.preventDefault();
+          var d=document.createElement('dialog');
+          d.style.cssText='width:min(440px,calc(100% - 28px));padding:8px 14px 14px;border:0;border-radius:14px;background:#fff;color:#000';
+          d.innerHTML='<div style="text-align:right"><button type="button" aria-label="Close" style="cursor:pointer;border:0;background:none;color:#000;font-size:28px;line-height:1;padding:6px 8px">&times;</button></div><iframe src="https://tally.so/embed/4ak2YB?hideTitle=1&alignLeft=1" title="Get notified of new versions" style="display:block;width:100%;height:270px;border:0"></iframe>';
+          d.querySelector('button').onclick=function(){d.close()};
+          d.addEventListener('click',function(ev){if(ev.target===d)d.close()});
+          d.addEventListener('close',function(){d.remove()});
+          document.body.appendChild(d);d.showModal();
         });
         </script>
       </div>
@@ -555,7 +558,7 @@ section > .mono path { vector-effect:non-scaling-stroke; }
       </div>
       <div>
         <h4>Privacy</h4>
-        <p>This site uses no cookies or analytics. We only collect personal information that you choose to give us: your email address if you subscribe to update notifications, and the contents of any message you send us. You can request its removal at any time. If you join our Discord or use Ko-fi, their own privacy policies apply. Emails sent to the address above are used only to reply and, when they include diagnostic photographs, to assess compatibility. They are never shared or sold, and can be deleted on request. The site is hosted on GitHub Pages, which may keep standard server logs.</p>
+        <p>This site uses no cookies or analytics. We only collect personal information that you choose to give us: your email address if you subscribe to update notifications, and the contents of any message you send us. You can request its removal at any time. If you join our Discord or use Ko-fi, their own privacy policies apply. Emails sent to the address above are used only to reply and, when they include diagnostic photographs, to assess compatibility. They are never shared or sold, and can be deleted on request. The site is hosted on GitHub Pages, which may keep standard server logs. Update notification sign-ups are collected with Tally (tally.so), under its own privacy policy.</p>
       </div>
       <div>
         <h4>Copyright</h4>
