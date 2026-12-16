@@ -276,8 +276,9 @@ section > .mono path { vector-effect:non-scaling-stroke; }
           if(!window.HTMLDialogElement)return;
           e.preventDefault();
           var d=document.createElement('dialog');
-          d.style.cssText='width:min(440px,calc(100% - 28px));padding:8px 14px 14px;border:0;border-radius:14px;background:#fff;color:#000';
-          d.innerHTML='<div style="text-align:right"><button type="button" aria-label="Close" style="cursor:pointer;border:0;background:none;color:#000;font-size:28px;line-height:1;padding:6px 8px">&times;</button></div><iframe src="https://tally.so/embed/4ak2YB?hideTitle=1&alignLeft=1" title="Get notified of new versions" style="display:block;width:100%;height:270px;border:0"></iframe>';
+          d.style.cssText='width:min(460px,calc(100% - 28px));padding:1px;border:0;color:#fff;background:linear-gradient(135deg,#e9e9e9,#555 25%,#f5f5f5 50%,#4a4a4a 75%,#dcdcdc);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)';
+          d.innerHTML='<style>#notify-dlg::backdrop{background:rgba(0,0,0,.78)}</style><div style="position:relative;background:#111;padding:26px 16px 8px;clip-path:polygon(15.6px 0,100% 0,100% calc(100% - 15.6px),calc(100% - 15.6px) 100%,0 100%,0 15.6px)"><button type="button" aria-label="Close" style="position:absolute;top:10px;right:10px;cursor:pointer;border:0;background:none;color:#fff;font-size:28px;line-height:1;padding:6px 8px">&times;</button><div style="padding:0 16px"><div style="font-family:DroidMono,Consolas,monospace;font-size:.72rem;letter-spacing:.2em;color:#fff">UPDATES</div><div style="font-size:1.25rem;margin:10px 30px 8px 0;line-height:1.3">Get notified of new versions</div></div><iframe src="https://tally.so/embed/4ak2YB?hideTitle=1&alignLeft=1" title="Get notified of new versions" style="display:block;width:100%;height:250px;border:0;background:#fff;color-scheme:light;filter:invert(.933)"></iframe></div>';
+          d.id='notify-dlg';
           d.querySelector('button').onclick=function(){d.close()};
           d.addEventListener('click',function(ev){if(ev.target===d)d.close()});
           d.addEventListener('close',function(){d.remove()});
