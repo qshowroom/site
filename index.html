@@ -368,31 +368,17 @@ section > .mono path { vector-effect:non-scaling-stroke; }
       </div>
       <details class="bloc coupe" id="adapters" open style="margin-top:28px">
         <summary><span class="mono">Before you buy</span><h3>Choosing a Compatible Bluetooth Adapter</h3></summary>
-        <p>SHOWROOM communicates directly with your USB Bluetooth adapter rather than relying on the vehicle’s operating system (InTouch) for driver support. Because of this, compatibility depends largely on the specific hardware chip inside the adapter—not the Bluetooth version printed on the box.</p>
-        <h3 style="margin-top:22px">Confirmed Working</h3>
-        <ul><li><b>Generic Bluetooth 5.0 Nano Adapter (listed as USB2.0-BT):</b> This is the only setup we have fully tested and verified. (Note: Unbranded adapters often look identical on the outside while using different internal chips, so results may vary.)</li></ul>
-        <h3 style="margin-top:22px">Unconfirmed (Likely Compatible)</h3>
-        <ul><li><b>Adapters with a genuine CSR8510 A10 chip:</b> Should work in theory, though we have not officially verified them in a vehicle.</li></ul>
-        <h3 style="margin-top:22px">Under Investigation (Avoid for Now)</h3>
-        <ul><li><b>Broadcom BCM20702 adapters (e.g., ASUS USB-BT400, Plugable USB-BT4LE):</b> Do not buy these for SHOWROOM yet. A tester reported that their adapter suddenly stopped responding, and we are still investigating the cause.</li></ul>
-        <h3 style="margin-top:22px">Not Recommended</h3>
+        <p>Get a USB Bluetooth adapter with a <b>CSR8510 A10</b> chip (USB ID <b>0a12:0001</b>). SHOWROOM talks directly to the adapter, so the chip inside is what matters, not the Bluetooth version printed on the box.</p>
+        <p>Fake CSR adapters are common and use the same ID, so buy from a store that accepts returns.</p>
+        <h3 style="margin-top:22px">Do not buy</h3>
         <ul>
-          <li>Realtek-based adapters (e.g., TP-Link UB500, ASUS USB-BT500, UGREEN CM390)</li>
+          <li>Realtek (TP-Link UB500, ASUS USB-BT500, UGREEN CM390, Insignia Bluetooth 5.0)</li>
+          <li>Broadcom BCM20702 (ASUS USB-BT400, Plugable USB-BT4LE)</li>
+          <li>Actions ATS2851 (UGREEN CM591)</li>
           <li>TP-Link UB400</li>
-          <li>Actions ATS2851-based adapters (e.g., UGREEN CM591)</li>
           <li>Combo Wi-Fi + Bluetooth adapters</li>
         </ul>
-        <p>Note: These recommendations are based on our direct testing and published chip-level compatibility data. Most specific retail models have not been physically tested by us in a car.</p>
-        <h3 style="margin-top:22px">Why Compatibility Varies by Chip</h3>
-        <p>On a standard PC, the operating system uses built-in drivers to initialize hardware and load firmware patches. Because InTouch does not handle this for third-party USB devices, SHOWROOM must talk to the adapter directly—which limits what chips it can run:</p>
-        <ul>
-          <li><b>Chipset vs. Label:</b> Retail packaging usually lists the Bluetooth protocol version (e.g., "Bluetooth 5.0") and rarely the internal chipset. Two adapters with identical specs on the box can contain completely different hardware.</li>
-          <li><b>CSR Chips:</b> Simple and widely supported on other systems. However, counterfeit CSR chips are common—they often identify themselves as genuine CSR hardware to the system, then fail when executing basic commands.</li>
-          <li><b>Broadcom Chips:</b> Can initialize on their own, but some require a firmware patch from a host computer to remain stable. SHOWROOM does not load firmware patches.</li>
-          <li><b>Realtek Chips:</b> These normally require the host computer to upload firmware to the adapter. SHOWROOM does not upload firmware, so these are unlikely to work.</li>
-        </ul>
-        <h3 style="margin-top:22px">Help Us Expand This List</h3>
-        <p>Whether your adapter works or fails, please share the exact model name along with a photo of your <b>i &rsaquo; DIAGNOSTICS</b> screen so we can update our compatibility data.</p>
+        <p>Tried another one? Send us the model and a photo of your <b>i &rsaquo; DIAGNOSTICS</b> screen.</p>
       </details>
       <p style="margin-top:28px"><b>System Permissions Notice:</b> SHOWROOM requests extended system access solely to communicate with the USB Bluetooth adapter. No commands are ever sent to your vehicle.</p>
     </section>
